@@ -28,6 +28,14 @@ const DSA_REGISTRY = [
         icon: '♛',
         category: 'Backtracking',
     },
+    // ✅ NEW
+    {
+        id: 'dijkstra',
+        sectionId: 'sectionDijkstra',
+        title: "Dijkstra's",
+        icon: '🗺️',
+        category: 'Graph',
+    },
 ];
 
 // ---------------------------------------------------------------
