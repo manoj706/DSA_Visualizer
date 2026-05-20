@@ -444,128 +444,6 @@
             </div><!-- /workspace -->
         </section>
 
-
-        <!-- ======================================================
-             PROBLEM 4 — DIJKSTRA'S SHORTEST PATH
-             ====================================================== -->
-        <section id="sectionDijkstra" class="algo-section" aria-label="Dijkstra Shortest Path Visualizer">
-
-            <div class="concept-banner">
-                <div class="concept-badge">
-                    <span class="concept-badge-dot concept-badge-dot-green"></span>Graph
-                </div>
-                <h1 class="concept-title">Dijkstra's <span class="concept-subtitle">Shortest Path</span></h1>
-                <p class="concept-description">
-                    Finds the <strong>shortest path</strong> from a source node to all others in a
-                    <em>weighted graph</em>. Uses a <strong>min-priority queue</strong> and
-                    <em>edge relaxation</em> — greedily expanding the nearest unvisited node.
-                </p>
-                <div class="concept-chips">
-                    <span class="chip chip-green">O((V + E) log V)</span>
-                    <span class="chip chip-blue">Min-Priority Queue</span>
-                    <span class="chip chip-purple">Edge Relaxation</span>
-                    <span class="chip chip-orange">Used in: GPS, Network Routing, Games</span>
-                </div>
-            </div>
-
-            <div class="workspace workspace-bfs">
-
-                <!-- Controls -->
-                <aside class="panel panel-controls" aria-label="Dijkstra controls">
-                    <div class="panel-header">
-                        <h2 class="panel-title">Controls</h2>
-                    </div>
-                    <div class="panel-body">
-                        <div class="control-section">
-                            <label class="field-label" for="dijkSrc">Source Node</label>
-                            <p class="field-hint">Click a node on the graph or type its ID (0–9).</p>
-                            <input type="number" id="dijkSrc" value="0" min="0" max="9" class="field-input">
-                        </div>
-                        <div class="control-section">
-                            <label class="field-label" for="dijkSpeed">Speed</label>
-                            <p class="field-hint">Delay between steps in milliseconds.</p>
-                            <select id="dijkSpeed" class="field-input field-select">
-                                <option value="800">Slow</option>
-                                <option value="450" selected>Normal</option>
-                                <option value="180">Fast</option>
-                            </select>
-                        </div>
-                        <div class="btn-stack">
-                            <button id="dijkRunBtn" class="btn btn-primary btn-full"><span class="btn-icon">▶</span> Run</button>
-                            <button id="dijkStepBtn" class="btn btn-neutral btn-full"><span class="btn-icon">⏭</span> Step</button>
-                            <button id="dijkResetBtn" class="btn btn-danger btn-full"><span class="btn-icon">🗑️</span> Reset</button>
-                        </div>
-                        <div class="divider"></div>
-                        <div class="mini-guide">
-                            <h3 class="mini-guide-title">Node States</h3>
-                            <ul class="cell-state-list">
-                                <li><span class="state-dot bfs-dot-unvisited"></span>Unvisited</li>
-                                <li><span class="state-dot bfs-dot-queued"></span>In Priority Queue</li>
-                                <li><span class="state-dot bfs-dot-current"></span>Processing (min dist)</li>
-                                <li><span class="state-dot bfs-dot-visited"></span>Settled / Visited</li>
-                            </ul>
-                        </div>
-                        <div class="divider"></div>
-                        <button id="dijkPathBtn" class="btn btn-full" style="color: var(--accent-purple, #bc8cff); border-color: rgba(188,140,255,.35); background: rgba(188,140,255,.08);">
-                            <span class="btn-icon">🗺️</span> Show Shortest Path Tree
-                        </button>
-                    </div>
-                </aside>
-
-                <!-- Graph canvas -->
-                <div class="panel panel-main" aria-label="Dijkstra graph visualization">
-                    <div class="panel-header">
-                        <h2 class="panel-title">Weighted Graph</h2>
-                        <span class="panel-header-meta-text">Click any node to set as source</span>
-                    </div>
-                    <div class="panel-body panel-body-graph">
-                        <svg id="dijkSvg" class="bfs-svg" viewBox="0 0 560 510" aria-label="Dijkstra graph visualization"></svg>
-
-                        <!-- Priority queue / visited row — mirrors BFS layout -->
-                        <div class="bfs-status-row">
-                            <div class="bfs-status-block">
-                                <span class="bfs-status-label">Priority Queue <em style="font-size:0.7rem;opacity:.6">(dist → node)</em></span>
-                                <div class="bfs-status-chips" id="dijkPQ">
-                                    <span class="bfs-empty-info">empty</span>
-                                </div>
-                            </div>
-                            <div class="bfs-status-block">
-                                <span class="bfs-status-label">Visited Order</span>
-                                <div class="bfs-status-chips" id="dijkVisited">
-                                    <span class="bfs-empty-info">none yet</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Pseudocode & Log -->
-                <div class="panel panel-log" aria-label="Dijkstra step log">
-                    <div class="panel-header">
-                        <h2 class="panel-title">Pseudo-code & Log</h2>
-                        <span class="panel-header-badge">live</span>
-                    </div>
-                    <div class="panel-body" style="display: flex; flex-direction: column;">
-                        <pre id="dijkCode" style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px; font-size: 0.75rem; color: var(--text-code); line-height: 1.6; overflow-x: auto; margin-bottom: 12px; font-family: 'JetBrains Mono', monospace;">
-<span id="dkLine1">func dijkstra(graph, src):</span>
-<span id="dkLine2">  dist[all] = ∞;  dist[src] = 0</span>
-<span id="dkLine3">  prev[all] = null</span>
-<span id="dkLine4">  pq.push(src, 0)        // (node, dist)</span>
-<span id="dkLine5">  while pq not empty:</span>
-<span id="dkLine6">    (u, d) = pq.pop_min() // lowest dist</span>
-<span id="dkLine7">    if u already visited: skip</span>
-<span id="dkLine8">    mark u as visited</span>
-<span id="dkLine9">    for each neighbor v of u:</span>
-<span id="dkLine10">      if d + w(u,v) &lt; dist[v]:</span>
-<span id="dkLine11">        dist[v] = d + w(u,v)</span>
-<span id="dkLine12">        pq.push(v, dist[v])</span></pre>
-                        <div id="dijkLog" class="log-output" role="log" aria-live="polite" style="flex: 1; min-height: 150px;"></div>
-                    </div>
-                </div>
-
-            </div><!-- /workspace -->
-        </section>
-
     </main>
 
     <footer class="site-footer">
@@ -583,7 +461,6 @@
     <script type="module" src="scripts/lru_cache.js"></script>
     <script type="module" src="scripts/bfs_graph.js"></script>
     <script type="module" src="scripts/n_queens.js"></script>
-    <script type="module" src="scripts/dijkstra.js"></script>
 </body>
 
 </html>
